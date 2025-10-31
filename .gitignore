@@ -1,0 +1,40 @@
+# --- Node.js standard ignores ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# --- Environment and credentials ---
+.env
+.env.local
+.env.*.local
+
+# --- Logs and temp files ---
+*.log
+migration-log-*.txt
+logs/
+tmp/
+*.tmp
+
+# --- System files ---
+.DS_Store
+Thumbs.db
+
+# --- IDE / Editor folders ---
+.vscode/
+.idea/
+*.swp
+
+# --- Optional build artifacts ---
+dist/
+build/
+out/
+
+# --- Backup files ---
+*~
+*.bak
+*.old
+
+# --- Coverage / test outputs ---
+coverage/
