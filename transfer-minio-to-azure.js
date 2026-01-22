@@ -29,7 +29,7 @@ const {
   MINIO_SECRET_KEY,
   AZURE_CONNECTION_STRING,
   BUCKETS_TO_TRANSFER,
-  BATCH_SIZE = '50',           // Number of objects per batch
+  BATCH_SIZE = '100',           // Number of objects per batch
   PARALLEL_UPLOADS = '10',     // Number of concurrent uploads per batch
 } = process.env;
 
@@ -88,7 +88,7 @@ function logSuccess(message, data = null) {
 }
 
 function logDebug(message, data = null) {
-  log('DEBUG', message, data);
+  // log('DEBUG', message, data);
 }
 
 // Handle process exit to close log stream
@@ -228,12 +228,11 @@ async function transferObject(bucketName, objectName, containerClient, objectSiz
             return reject(err);
           }
 
-          const FOUR_MEGABYTES = 4 * 1024 * 1024;
-          const MAX_CONCURRENCY = 5;
+          const blockSize = objectSize > 512 * 1024 * 1024 ? 32 * 1024 * 1024 : 8 * 1024 * 1024;
 
           try {
             // Step 3: Upload stream to Azure
-            await blockBlobClient.uploadStream(readStream, FOUR_MEGABYTES, MAX_CONCURRENCY);
+            await blockBlobClient.uploadStream(readStream, blockSize, 2);
             const duration = Date.now() - startTime;
             const speedMBps = objectSize ? ((objectSize / (1024 * 1024)) / (duration / 1000)).toFixed(2) : 'N/A';
             
