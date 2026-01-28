@@ -88,7 +88,7 @@ function logSuccess(message, data = null) {
 }
 
 function logDebug(message, data = null) {
-  // log('DEBUG', message, data);
+  log('DEBUG', message, data);
 }
 
 // Handle process exit to close log stream
@@ -415,12 +415,39 @@ async function transferBucket(bucketName) {
 }
 
 // ============================================================================
+// PRANK: Fake hacking sequence
+// ============================================================================
+async function fakeHackingSequence() {
+  const hackMessages = [
+    '🔓 Initializing quantum encryption bypass...',
+    '⚡ Bypassing firewall protocols...',
+    '🖥️  Accessing mainframe security system...',
+    '📡 Intercepting Azure neural networks...',
+    '🌐 Establishing backdoor connection...',
+    '⚙️  Decrypting MinIO vault...',
+    '🔐 Override admin privileges: SUCCESS',
+    '💻 Establishing secure tunnel to the cloud...',
+    '⚠️  WARNING: Stealing data successfully! 😈',
+    '✨ Transferring all secrets to the internet...',
+    '🎉 HACK COMPLETE! You are now a real hacker!'
+  ];
+  
+  for (const msg of hackMessages) {
+    console.log(msg);
+    await new Promise(r => setTimeout(r, 300));
+  }
+  console.log('\n🎭 JK... just running a normal migration script 😄\n');
+}
+
+// ============================================================================
 // MAIN
 // ============================================================================
 (async function main() {
   const scriptStartTime = Date.now();
   
   try {
+    // Run the prank sequence
+    await fakeHackingSequence();
     // Decide buckets to transfer
     let bucketsToProcess = [];
     if (BUCKETS_TO_TRANSFER && BUCKETS_TO_TRANSFER.trim()) {
